@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balanced Bits Cafe | Home</title>
+    <meta name="description" content="A cozy, modern specialty coffee and brunch cafe serving premium aesthetic experiences alongside artisan roasts.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Home Specific Styles */
+        /* Hero Parallax */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: var(--clr-espresso);
+            color: var(--clr-cream);
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 120%;
+            background: linear-gradient(135deg, #2C1A0E 0%, #1a0f08 100%);
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+            will-change: transform;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Staggered Text Reveal */
+        .stagger-text {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .stagger-text span {
+            display: inline-block;
+            transform: translateY(110%);
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .hero.loaded .stagger-text span {
+            transform: translateY(0);
+        }
+        
+        .hero-subtitle {
+            font-family: var(--font-body);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: var(--clr-gold);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease 0.8s;
+        }
+        .hero.loaded .hero-subtitle {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Abstract Cup */
+        .floating-cup {
+            position: absolute;
+            bottom: 10%;
+            right: 15%;
+            width: 150px;
+            height: 120px;
+            background: rgba(201, 169, 110, 0.1);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 20px 20px 60px 60px;
+            z-index: 5;
+            animation: float-cup 6s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .floating-cup::before {
+            content: '';
+            position: absolute;
+            right: -30px;
+            top: 20px;
+            width: 40px;
+            height: 60px;
+            border: 10px solid rgba(201, 169, 110, 0.1);
+            border-left: none;
+            border-radius: 0 40px 40px 0;
+        }
+        
+        .steam {
+            position: absolute;
+            top: -40px;
+            width: 8px;
+            height: 30px;
+            background: rgba(250, 243, 224, 0.2);
+            border-radius: 10px;
+            filter: blur(4px);
+            animation: steam-rise 3s infinite linear;
+        }
+        .steam:nth-child(1) { left: 40%; animation-delay: 0s; }
+        .steam:nth-child(2) { left: 60%; animation-delay: 1.5s; height: 40px; }
+
+        @keyframes float-cup {
+            0%, 100% { transform: translateY(0) rotate(2deg); }
+            50% { transform: translateY(-20px) rotate(-2deg); }
+        }
+        
+        @keyframes steam-rise {
+            0% { transform: translateY(0) scaleX(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-60px) scaleX(3); opacity: 0; }
+        }
+
+        /* Our Story Teaser */
+        .story-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+        
+        .story-img-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 20px 20px 0px var(--clr-sage);
+        }
+        
+        .story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.5s ease;
+        }
+        
+        .story-img-container:hover .story-img {
+            transform: scale(1.05);
+        }
+        
+        /* Featured Menu Scroll Strip */
+        .featured-strip {
+            background-color: var(--clr-espresso);
+            color: var(--clr-cream);
+            padding: var(--space-lg) 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .strip-header {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+        }
+        .strip-header h2 { color: var(--clr-gold); }
+
+        .scroll-wrapper {
+            display: flex;
+            gap: var(--space-lg);
+            padding: 0 5%;
+            overflow-x: auto;
+            scrollbar-width: none; /* Firefox */
+        }
+        .scroll-wrapper::-webkit-scrollbar { display: none; }
+        
+        .scroll-item {
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .scroll-item-img {
+            width: 100%;
+            height: 350px;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .scroll-item-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .scroll-item-content span {
+            color: var(--clr-sage);
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .story-section {
+                grid-template-columns: 1fr;
+            }
+            .floating-cup {
+                bottom: 20%; right: 5%;
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar theme-dark">
+        <a href="index.html" class="nav-brand custom-hover">Balanced Bits.</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="contact.html" class="btn-reserve">Reserve Table</a>
+        </div>
+        <div class="mobile-menu-toggle custom-hover">☰</div>
+    </nav>
+
+    <!-- Parallax Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="hero-bg"></div>
+        
+        <div class="floating-cup reveal-scale">
+            <div class="steam"></div>
+            <div class="steam"></div>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-subtitle">Specialty Coffee & Kitchen</div>
+            <h1 class="stagger-text"><span style="transition-delay: 0.1s">Find</span></h1>
+            <h1 class="stagger-text"><span style="transition-delay: 0.2s">Your</span></h1>
+            <h1 class="stagger-text"><span style="transition-delay: 0.3s">Balance.</span></h1>
+        </div>
+    </section>
+
+    <!-- Our Story Teaser -->
+    <section class="container">
+        <div class="story-section">
+            <div class="story-content reveal-left">
+                <h2 style="margin-bottom: var(--space-md);">A gentle pause in a chaotic world.</h2>
+                <p>Welcome to Balanced Bits Cafe, a seamless blend of Japanese minimalism and classic European bistro warmth. Every cup is poured with intention, and every dish is crafted to ground your senses.</p>
+                <p>Located in the heart of the city, we are a sanctuary for deep conversations, quiet reading, and slow mornings.</p>
+                <a href="about.html" class="btn-reserve" style="display: inline-block; margin-top: 1rem;">Discover Our Story</a>
+            </div>
+            
+            <div class="story-img-container reveal-right">
+                <img src="images/cafe_interior.png" class="story-img" alt="Cafe Interior">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Menu Horizonal Scroll -->
+    <section class="featured-strip">
+        <div class="strip-header reveal-up">
+            <h2>Taste the Craft</h2>
+            <p>Curated selections for the discerning palate.</p>
+        </div>
+        
+        <!-- JS driven horizontal scroll hint optional, native scrolling supported -->
+        <div class="scroll-wrapper stagger-group">
+            <a href="menu.html" class="scroll-item stagger-item custom-hover">
+                <div class="scroll-item-img">
+                    <img src="images/coffee.png" style="width:100%; height:100%; object-fit:cover;" alt="Kyoto Cold Brew">
+                </div>
+                <div class="scroll-item-content">
+                    <h3>Kyoto Cold Brew</h3>
+                    <span>$6.00</span>
+                </div>
+            </a>
+            
+            <a href="menu.html" class="scroll-item stagger-item custom-hover">
+                <div class="scroll-item-img">
+                    <img src="images/matcha.png" style="width:100%; height:100%; object-fit:cover;" alt="Matcha Flapjacks">
+                </div>
+                <div class="scroll-item-content">
+                    <h3>Matcha Flapjacks</h3>
+                    <span>$14.00</span>
+                </div>
+            </a>
+            
+            <a href="menu.html" class="scroll-item stagger-item custom-hover">
+                <div class="scroll-item-img">
+                    <div class="gradient-block"></div>
+                </div>
+                <div class="scroll-item-content">
+                    <h3>Espresso Tonic</h3>
+                    <span>$5.50</span>
+                </div>
+            </a>
+            
+            <a href="menu.html" class="scroll-item stagger-item custom-hover">
+                <div class="scroll-item-img">
+                    <div class="gradient-block"></div>
+                </div>
+                <div class="scroll-item-content">
+                    <h3>Miso Glazed Toast</h3>
+                    <span>$11.00</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h2 class="footer-brand">Balanced Bits.</h2>
+            <div class="social-icons">
+                <a href="#" class="custom-hover">In</a>
+                <a href="#" class="custom-hover">Tw</a>
+                <a href="#" class="custom-hover">Ig</a>
+            </div>
+            <div class="nav-links" style="flex-direction: row; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Balanced Bits Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Home page specific scripts
+        document.addEventListener("DOMContentLoaded", () => {
+            // Trigger stagger animation for hero precisely after loaded class
+            setTimeout(() => {
+                document.querySelector('.hero').classList.add('loaded');
+            }, 300);
+
+            // Hero Parallax effect
+            const heroBg = document.getElementById('hero-bg');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                if (scrolled < window.innerHeight) {
+                    heroBg.style.transform = `translateY(${scrolled * 0.4}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balanced Bits Cafe | About Us</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* About Specific Styles */
+        
+        /* Split Screen Header */
+        .split-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            background-color: var(--clr-espresso);
+            align-items: center;
+        }
+
+        .split-left {
+            padding: 15vh 10% 5% 15%;
+            color: var(--clr-cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .split-right {
+            position: relative;
+            height: 100%;
+            padding: 15vh 10% 5% 5%;
+        }
+
+        .split-right .gradient-block {
+            width: 100%; 
+            height: 100%;
+            border-radius: 8px;
+            box-shadow: -20px 20px 0px rgba(122, 158, 126, 0.4);
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: var(--space-xl) 10%;
+            background-color: #fff;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: var(--space-lg) auto 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 0; left: 50%;
+            width: 2px;
+            height: 100%;
+            background-color: rgba(44, 26, 14, 0.1);
+            transform: translateX(-50%);
+        }
+
+        .timeline-line-fill {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 0%;
+            background-color: var(--clr-gold);
+            transition: height 0.5s ease-out;
+        }
+
+        .timeline-event {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            position: relative;
+        }
+
+        .timeline-event:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background-color: var(--clr-cream);
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .timeline-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background-color: var(--clr-cream);
+            border: 4px solid var(--clr-sage);
+            border-radius: 50%;
+            z-index: 2;
+            transition: background-color 0.3s;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: var(--space-xl) 5%;
+            background-color: var(--clr-cream);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-lg);
+        }
+
+        /* Flip Cards */
+        .flip-card {
+            background-color: transparent;
+            height: 400px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .flip-card-front {
+            background-color: #bbb;
+            color: black;
+        }
+
+        .flip-card-back {
+            background-color: var(--clr-espresso);
+            color: var(--clr-cream);
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .flip-card-back h3 {
+            color: var(--clr-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Quote Block */
+        .quote-section {
+            padding: var(--space-lg) 5%;
+            background-color: var(--clr-sage);
+            color: var(--clr-cream);
+            text-align: center;
+        }
+
+        .quote-block {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 4rem;
+            position: relative;
+        }
+
+        .quote-block::before, .quote-block::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 2px solid transparent;
+            transition: all 1.5s ease-out;
+        }
+
+        .quote-block::before {
+            top: 0; left: 0;
+        }
+
+        .quote-block::after {
+            bottom: 0; right: 0;
+        }
+
+        .quote-block.active::before {
+            width: 100%; height: 100%;
+            border-top-color: var(--clr-gold);
+            border-right-color: var(--clr-gold);
+        }
+
+        .quote-block.active::after {
+            width: 100%; height: 100%;
+            border-bottom-color: var(--clr-gold);
+            border-left-color: var(--clr-gold);
+        }
+
+        .quote-text {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        @media (max-width: 768px) {
+            .split-header {
+                grid-template-columns: 1fr;
+            }
+            .split-left {
+                padding: 15vh 10% 10% 10%;
+                min-height: 60vh;
+            }
+            .split-right { min-height: 40vh; }
+            
+            .timeline-event, .timeline-event:nth-child(even) {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 2rem;
+            }
+            .timeline-line {
+                left: 0;
+                transform: translateX(0);
+            }
+            .timeline-dot {
+                left: 0;
+            }
+            .timeline-content {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar theme-dark">
+        <a href="index.html" class="nav-brand custom-hover">Balanced Bits.</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="contact.html" class="btn-reserve">Reserve Table</a>
+        </div>
+        <div class="mobile-menu-toggle custom-hover">☰</div>
+    </nav>
+
+    <!-- Split Screen Header -->
+    <header class="split-header">
+        <div class="split-left">
+            <h1 class="reveal-up active">The Pursuit of Purity.</h1>
+            <p class="reveal-up active" style="transition-delay: 0.2s; margin-top: 1.5rem; color: rgba(250, 243, 224, 0.8);">
+                We believe that the best moments in life are the ones where we slow down. Rooted in artisanal craft and grounded in community, Balanced Bits Cafe was born off a simple idea: do a few things, but do them extraordinarily well.
+            </p>
+        </div>
+        <div class="split-right">
+            <img class="reveal-scale active" src="images/cafe_interior.png" style="transition-duration: 1.5s; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; box-shadow: -20px 20px 0px rgba(122, 158, 126, 0.4);" alt="Cafe Interior">
+        </div>
+    </header>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-block reveal">
+            <p class="quote-text">"Espresso is a miracle of chemistry in a cup. We respect the science, and obsess over the art."</p>
+        </div>
+    </section>
+
+    <!-- Timeline / Our Journey -->
+    <section class="timeline-section">
+        <div class="container" style="text-align: center;">
+            <h2 class="reveal-up">Our Journey</h2>
+            <p class="reveal-up">How we grew our roots.</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-line">
+                <div class="timeline-line-fill" id="timeline-line-fill"></div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content scroll-fade">
+                    <h3 style="color: var(--clr-sage);">2020: The Spark</h3>
+                    <p>It started as a small coffee cart in a shared workspace, serving single-origin beans to hard-working creatives.</p>
+                </div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content scroll-fade">
+                    <h3 style="color: var(--clr-sage);">2022: Global Sourcing</h3>
+                    <p>We traveled to high-altitude farms across Colombia and Ethiopia to form direct-trade relationships with farmers who value sustainable agronomy.</p>
+                </div>
+            </div>
+
+            <div class="timeline-event">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content scroll-fade">
+                    <h3 style="color: var(--clr-sage);">2026: The Sanctuary</h3>
+                    <p>Opening our flagship brick-and-mortar. A place meticulously designed for slowing down, savoring, and just being.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container" style="text-align: center;">
+            <h2 class="reveal-up">Meet the Makers</h2>
+            
+            <div class="team-grid stagger-group reveal-up">
+                
+                <!-- Team Member 1 -->
+                <div class="flip-card stagger-item custom-hover">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front gradient-block">
+                            <!-- Image handled by gradient block -->
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Akiro Sato</h3>
+                            <span style="color: var(--clr-sage); margin-bottom: 1rem;">Head Roaster</span>
+                            <p>Certified Q-Grader with an obsessive palette for floral light roasts.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 2 -->
+                <div class="flip-card stagger-item custom-hover">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front gradient-block">
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Elena Rossi</h3>
+                            <span style="color: var(--clr-sage); margin-bottom: 1rem;">Culinary Lead</span>
+                            <p>Bringing her Michelin-starred experience into approachable, comforting bistro plates.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 3 -->
+                <div class="flip-card stagger-item custom-hover">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front gradient-block">
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>David Kim</h3>
+                            <span style="color: var(--clr-sage); margin-bottom: 1rem;">Lead Barista</span>
+                            <p>Latte art champion and your friendly guide to the perfect morning brew.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h2 class="footer-brand">Balanced Bits.</h2>
+            <div class="social-icons">
+                <a href="#" class="custom-hover">In</a>
+                <a href="#" class="custom-hover">Tw</a>
+                <a href="#" class="custom-hover">Ig</a>
+            </div>
+            <div class="nav-links" style="flex-direction: row; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Balanced Bits Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Timeline line draw and reveal logic
+            const timelineEvents = document.querySelectorAll('.timeline-event');
+            const lineFill = document.getElementById('timeline-line-fill');
+            const timelineContainer = document.querySelector('.timeline-container');
+            
+            const handleTimelineScroll = () => {
+                const rect = timelineContainer.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                // Calculate percentage of timeline scrolled
+                if(rect.top < windowHeight * 0.8 && rect.bottom > 0) {
+                    // It's in view
+                    const scrollDist = windowHeight * 0.8 - rect.top;
+                    const maxDist = rect.height;
+                    let percentage = Math.min(Math.max(scrollDist / maxDist * 100, 0), 100);
+                    lineFill.style.height = `${percentage}%`;
+                }
+
+                // Fade in individual timeline content boxes
+                timelineEvents.forEach(event => {
+                    const content = event.querySelector('.timeline-content');
+                    const dot = event.querySelector('.timeline-dot');
+                    const eventRect = event.getBoundingClientRect();
+                    
+                    if (eventRect.top < windowHeight * 0.8) {
+                        content.classList.add('visible');
+                        dot.style.backgroundColor = 'var(--clr-gold)';
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', handleTimelineScroll);
+            
+            // Trigger once on load
+            setTimeout(handleTimelineScroll, 200);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balanced Bits Cafe | Contact</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Contact Specific Styles */
+        
+        .page-header {
+            padding-top: 15vh;
+            padding-bottom: 5vh;
+            text-align: center;
+            background-color: var(--clr-espresso);
+            color: var(--clr-cream);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 80vh;
+            background-color: var(--clr-cream);
+        }
+
+        /* Form Side */
+        .form-section {
+            padding: var(--space-xl) 10%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .form-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(44, 26, 14, 0.2);
+            padding: 10px 0;
+            font-size: 1.1rem;
+            color: var(--clr-espresso);
+            font-family: var(--font-body);
+            transition: border-color var(--trans-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: transparent;
+        }
+
+        .form-label {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            color: rgba(44, 26, 14, 0.5);
+            font-size: 1.1rem;
+            pointer-events: none;
+            transition: all var(--trans-fast);
+        }
+
+        .form-input:focus ~ .form-label,
+        .form-input:not(:placeholder-shown) ~ .form-label {
+            top: -15px;
+            font-size: 0.85rem;
+            color: var(--clr-sage);
+        }
+
+        /* Animated underline SVG */
+        .input-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+        }
+
+        .input-line svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .input-line path {
+            fill: none;
+            stroke: var(--clr-sage);
+            stroke-width: 2;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            transition: stroke-dashoffset 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .form-input:focus ~ .input-line path {
+            stroke-dashoffset: 0;
+        }
+
+        textarea.form-input {
+            resize: none;
+            height: 100px;
+        }
+
+        .btn-submit {
+            background-color: var(--clr-espresso);
+            color: var(--clr-cream);
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            font-family: var(--font-body);
+            margin-top: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all var(--trans-fast);
+        }
+
+        .btn-submit:hover {
+            background-color: var(--clr-gold);
+            color: var(--clr-espresso);
+            transform: translateY(-2px);
+        }
+
+        /* Info Side */
+        .info-section {
+            background-color: #fff;
+            padding: var(--space-xl) 10%;
+            position: relative;
+        }
+
+        .info-grid {
+            margin-bottom: var(--space-lg);
+        }
+
+        .info-item {
+            margin-bottom: 2rem;
+        }
+
+        .info-item h3 {
+            font-size: 1.25rem;
+            color: var(--clr-sage);
+            margin-bottom: 0.5rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .hours-table td {
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(44, 26, 14, 0.1);
+        }
+
+        .hours-table tr.active-row {
+            color: var(--clr-espresso);
+            font-weight: 600;
+        }
+
+        .pulse-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--clr-sage);
+            border-radius: 50%;
+            margin-left: 10px;
+            box-shadow: 0 0 0 rgba(122, 158, 126, 0.4);
+            animation: pulse 2s infinite;
+            vertical-align: middle;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(122, 158, 126, 0.6); }
+            70% { box-shadow: 0 0 0 10px rgba(122, 158, 126, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(122, 158, 126, 0); }
+        }
+
+        /* Map Embed Container */
+        .map-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(44, 26, 14, 0.05);
+            margin-top: 2rem;
+            /* Using CSS mix-blend-mode to make the Google Map look aesthetically pleasing */
+            filter: grayscale(80%) sepia(20%) hue-rotate(15deg);
+            transition: filter var(--trans-med);
+        }
+
+        .map-container:hover {
+            filter: grayscale(0%);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        @media (max-width: 900px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+            .form-section, .info-section {
+                padding: var(--space-lg) 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar theme-dark">
+        <a href="index.html" class="nav-brand custom-hover">Balanced Bits.</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+            <a href="contact.html" class="nav-link active">Contact</a>
+            <a href="contact.html" class="btn-reserve">Reserve Table</a>
+        </div>
+        <div class="mobile-menu-toggle custom-hover">☰</div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header section reveal-up active">
+        <h1>Visit Us.</h1>
+        <p style="color: var(--clr-gold); margin-top: 1rem;">Let's share a cup.</p>
+    </header>
+
+    <!-- Contact Grid -->
+    <main class="contact-layout">
+        
+        <!-- Form Side -->
+        <section class="form-section reveal-left">
+            <h2 style="margin-bottom: 2rem;">Drop a Note</h2>
+            
+            <!-- Form prevents default submission for demo -->
+            <form action="#" id="contact-form">
+                
+                <div class="form-group">
+                    <input type="text" id="name" class="form-input custom-hover" placeholder=" ">
+                    <label for="name" class="form-label">Your Name</label>
+                    <div class="input-line">
+                        <svg preserveAspectRatio="none" viewBox="0 0 100 2"><path d="M0 1 L100 1"></path></svg>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" id="email" class="form-input custom-hover" placeholder=" ">
+                    <label for="email" class="form-label">Email Address</label>
+                    <div class="input-line">
+                        <svg preserveAspectRatio="none" viewBox="0 0 100 2"><path d="M0 1 L100 1"></path></svg>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <textarea id="message" class="form-input custom-hover" placeholder=" "></textarea>
+                    <label for="message" class="form-label">Message</label>
+                    <div class="input-line">
+                        <svg preserveAspectRatio="none" viewBox="0 0 100 2"><path d="M0 1 L100 1"></path></svg>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit custom-hover">
+                    Send Message
+                    <span style="font-size: 1.2rem;">→</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Info Side -->
+        <section class="info-section reveal-right">
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Location</h3>
+                    <p>102 Aesthetic Ave.<br>City Center, NY 10012</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>Hours</h3>
+                    <table class="hours-table">
+                        <tr>
+                            <td>Mon - Fri</td>
+                            <td>7:00 AM - 6:00 PM</td>
+                        </tr>
+                        <tr class="active-row">
+                            <td>Saturday</td>
+                            <td>8:00 AM - 8:00 PM <span class="pulse-indicator"></span></td>
+                        </tr>
+                        <tr>
+                            <td>Sunday</td>
+                            <td>8:00 AM - 4:00 PM</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="info-item">
+                    <h3>Say Hello</h3>
+                    <p>hello@balancedbits.co<br>(555) 123-4567</p>
+                </div>
+            </div>
+
+            <!-- Map Iframe Placeholder using GMaps embed standard, greyed out via CSS -->
+            <div class="map-container custom-hover">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11342.345!2d-74.0059!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQyJzQ2LjEiTiA3NMKwMDAnMjEuMiJX!5e0!3m2!1sen!2sus!4v1614187654321!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h2 class="footer-brand">Balanced Bits.</h2>
+            <div class="social-icons">
+                <a href="#" class="custom-hover">In</a>
+                <a href="#" class="custom-hover">Tw</a>
+                <a href="#" class="custom-hover">Ig</a>
+            </div>
+            <div class="nav-links" style="flex-direction: row; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="gallery.html" class="nav-link">Gallery</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Balanced Bits Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const form = document.getElementById('contact-form');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('.btn-submit');
+                const originalText = btn.innerHTML;
+                
+                btn.innerHTML = 'Sending...';
+                
+                setTimeout(() => {
+                    btn.innerHTML = 'Sent Successfully ✓';
+                    btn.style.backgroundColor = 'var(--clr-sage)';
+                    btn.style.color = 'var(--clr-cream)';
+                    form.reset();
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.backgroundColor = '';
+                        btn.style.color = '';
+                    }, 3000);
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>

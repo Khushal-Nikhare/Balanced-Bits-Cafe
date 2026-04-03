@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balanced Bits Cafe | Gallery</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        /* Gallery Specific Styles */
+        
+        .page-header {
+            padding-top: 15vh;
+            padding-bottom: 5vh;
+            text-align: center;
+            background-color: var(--clr-cream);
+            color: var(--clr-espresso);
+        }
+
+        /* Masonry Grid Setup */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 2rem;
+            padding: var(--space-md) 5% var(--space-xl);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: none; /* Let custom cursor take over */
+            box-shadow: 0 10px 30px rgba(44, 26, 14, 0.05);
+            /* Stagger logic base */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .masonry-item.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .masonry-img {
+            width: 100%;
+            display: block;
+            min-height: 200px;
+            /* Placeholder height variety to simulate masonry */
+        }
+        
+        /* Height overrides for pure CSS masonry simulation */
+        .h-tall { height: 450px; }
+        .h-med { height: 300px; }
+        .h-short { height: 200px; }
+
+        /* Hover Overlay */
+        .masonry-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(44, 26, 14, 0.6);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity var(--trans-med);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .masonry-item:hover .masonry-overlay {
+            opacity: 1;
+        }
+
+        .masonry-title {
+            color: var(--clr-cream);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            transform: translateY(20px);
+            transition: transform var(--trans-med);
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .masonry-item:hover .masonry-title {
+            transform: translateY(0);
+        }
+
+        /* Lightbox Modal */
+        .lightbox-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(44, 26, 14, 0.95);
+            z-index: 9999; /* Above cursor if needed, but we can maintain cursor */
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--trans-med), visibility var(--trans-med);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 80%;
+            max-height: 80vh;
+            width: 800px;
+            background-color: var(--clr-cream);
+            border-radius: 4px;
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform var(--trans-med);
+        }
+
+        .lightbox-modal.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-img-wrapper {
+            width: 100%;
+            height: 60vh;
+        }
+
+        .lightbox-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .lightbox-info h3 {
+            font-family: var(--font-heading);
+            color: var(--clr-espresso);
+            margin-bottom: 0.5rem;
+        }
+
+        .lightbox-info p {
+            color: var(--clr-sage);
+            margin-bottom: 0;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px; right: 30px;
+            color: var(--clr-cream);
+            font-size: 2rem;
+            background: none;
+            border: none;
+            cursor: none;
+        }
+
+        @media (max-width: 900px) {
+            .masonry-grid { column-count: 2; }
+        }
+
+        @media (max-width: 600px) {
+            .masonry-grid { column-count: 1; }
+            .lightbox-content { width: 95%; max-width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand custom-hover">Balanced Bits.</a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="gallery.html" class="nav-link active">Gallery</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="contact.html" class="btn-reserve">Reserve Table</a>
+        </div>
+        <div class="mobile-menu-toggle custom-hover">☰</div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header section reveal-up active">
+        <h1>Moments Captured.</h1>
+        <p style="color: var(--clr-sage); margin-top: 1rem;">A visual journal of our space and craft.</p>
+    </header>
+
+    <!-- Masonry Grid -->
+    <main class="masonry-grid">
+        
+        <div class="masonry-item custom-hover" data-title="Matutinal Light" data-desc="The morning sun hits the espresso machine just right." data-height="h-tall">
+            <div class="gradient-block masonry-img h-tall"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">Matutinal Light</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item custom-hover" data-title="Pour Over Precision" data-desc="V60 extraction on a single origin Ethiopian bean." data-height="h-med">
+            <div class="gradient-block masonry-img h-med"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">Pour Over Precision</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item custom-hover" data-title="The Corner Nook" data-desc="A quiet place to read and reflect." data-height="h-short">
+            <div class="gradient-block masonry-img h-short"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">The Corner Nook</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item custom-hover" data-title="Matcha Dusting" data-desc="Finishing our signature Matcha Flapjacks." data-height="h-med">
+            <div class="gradient-block masonry-img h-med"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">Matcha Dusting</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item custom-hover" data-title="Bistro Evenings" data-desc="When coffee turns to cocktails." data-height="h-tall">
+            <div class="gradient-block masonry-img h-tall"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">Bistro Evenings</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item custom-hover" data-title="Fresh Baked" data-desc="Morning pastry selection fresh from the oven." data-height="h-short">
+            <div class="gradient-block masonry-img h-short"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">Fresh Baked</h3>
+            </div>
+        </div>
+
+        <div class="masonry-item custom-hover" data-title="Latte Art" data-desc="Symmetric tulip by Lead Barista David." data-height="h-med">
+            <div class="gradient-block masonry-img h-med"></div>
+            <div class="masonry-overlay">
+                <h3 class="masonry-title">Latte Art</h3>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox">
+        <button class="lightbox-close custom-hover" id="lightbox-close">&times;</button>
+        <div class="lightbox-content">
+            <div class="lightbox-img-wrapper gradient-block" id="lightbox-img"></div>
+            <div class="lightbox-info">
+                <h3 id="lightbox-title">Image Title</h3>
+                <p id="lightbox-desc">Image description goes here.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <h2 class="footer-brand">Balanced Bits.</h2>
+            <div class="social-icons">
+                <a href="#" class="custom-hover">In</a>
+                <a href="#" class="custom-hover">Tw</a>
+                <a href="#" class="custom-hover">Ig</a>
+            </div>
+            <div class="nav-links" style="flex-direction: row; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Balanced Bits Cafe. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // Interaction Observer for Masonry Stagger Load
+            const masonryObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const masonryItems = document.querySelectorAll('.masonry-item');
+            
+            const masonryObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Add slight dynamic delay based on index in NodeList
+                        setTimeout(() => {
+                            entry.target.classList.add('loaded');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, masonryObserverOptions);
+
+            masonryItems.forEach(item => masonryObserver.observe(item));
+
+            // Lightbox functionality
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxDesc = document.getElementById('lightbox-desc');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            masonryItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const title = item.getAttribute('data-title');
+                    const desc = item.getAttribute('data-desc');
+                    const heightClass = item.getAttribute('data-height');
+
+                    // Reset height classes on the modal
+                    lightboxImg.classList.remove('h-tall', 'h-med', 'h-short');
+                    
+                    // We just use the gradient block standard in the modal wrapper
+                    lightboxTitle.textContent = title;
+                    lightboxDesc.textContent = desc;
+
+                    lightbox.classList.add('active');
+                    // Block body scrolling
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeLightbox = () => {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            
+            // Close on click outside content
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeLightbox();
+                }
+            });
+
+            // Close on Esc key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
